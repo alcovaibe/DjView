@@ -50,7 +50,6 @@
 	<key>LSItemContentTypes</key>
 	<array>
 	  <string>org.djvuzone.djvulibre.djvu</string>
-	  <string>com.lizardtech.djvu</string>
 	  <string>public.djvu</string>
 	</array>
       </dict>
@@ -60,8 +59,6 @@
       <dict>
 	<key>UTTypeConformsTo</key>
 	<array>
-          <string>org.djvuzone.djvulibre.djvu</string>
-          <string>com.lizardtech.djvu</string>
           <string>public.djvu</string>
           <string>public.composite-content</string>
 	  <string>public.content</string>

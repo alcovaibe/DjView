@@ -12,7 +12,6 @@
 			<key>LSItemContentTypes</key>
 			<array>
 				<string>org.djvuzone.djvulibre.djvu</string>
-				<string>com.lizardtech.djvu</string>
 				<string>public.djvu</string>
 			</array>
 		</dict>
@@ -23,10 +22,16 @@
 	<string>org.djvuzone.djvulibre.MDImporter.DjVu</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
+        <key>CFBundlePackageType</key>
+        <string>BNDL</string>
+        <key>CFBundleSignature</key>
+        <string>????</string>
+        <key>CFBundleSupportedPlatforms</key>
+        <array>
+                <string>MacOSX</string>
+        </array>
 	<key>CFBundleName</key>
 	<string>DjVu Importer for Spotlight</string>
-	<key>CFBundleShortVersionString</key>
-	<string>3.5.21</string>
 	<key>CFBundleVersion</key>
 	<string>3.5.21</string>
 	<key>CFPlugInDynamicRegisterFunction</key>
@@ -51,15 +56,14 @@
 	<string>10.7</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Copyright Corpus Callosum Corporation 2006</string>
-	<key>UTExportedTypeDeclarations</key>
+	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
 			<key>UTTypeConformsTo</key>
 			<array>
-				<string>org.djvuzone.djvulibre.djvu</string>
-				<string>com.lizardtech.djvu</string>
 				<string>public.djvu</string>
 				<string>public.composite-content</string>
+				<string>public.content</string>
 				<string>public.data</string>
 			</array>
 			<key>UTTypeDescription</key>
@@ -70,12 +74,19 @@
 			<string>http://djvulibre.djvuzone.org/</string>
 			<key>UTTypeTagSpecification</key>
 			<dict>
-				<key>com.apple.ostype</key>
-				<string>AT&amp;T</string>
 				<key>public.filename-extension</key>
 				<array>
 					<string>djvu</string>
 					<string>djv</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>image/vnd.djvu</string>
+					<string>image/x-dejavu</string>
+					<string>image/djvu</string>
+					<string>image/x.djvu</string>
+					<string>image/x-djvu</string>
+					<string>image/x-iw44</string>
 				</array>
 			</dict>
 		</dict>
