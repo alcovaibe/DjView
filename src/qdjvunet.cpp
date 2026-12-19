@@ -358,6 +358,14 @@ QDjVuNetDocument::newstream(int streamid, QString, QUrl url)
 {
   QString message = tr("Requesting '%1'").arg(url.toString());
   QNetworkRequest request(url);
+#if QT_VERSION >= 0x050600
+  // Qt >= 5.9 auto-follows redirects by default, which hides the 3xx from
+  // doHeaders() and prevents re-anchoring the base url. Ask for manual
+  // handling so our redirect code runs. (Qt < 5.6 has no such attribute and
+  // already hands the 3xx back.)
+  request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,
+                       QNetworkRequest::ManualRedirectPolicy);
+#endif
   QString agent = "Djview/" + QDjViewPrefs::versionString();
   request.setRawHeader("User-Agent", agent.toLatin1());
   QNetworkReply *reply = manager()->get(request);
