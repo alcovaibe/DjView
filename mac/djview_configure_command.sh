@@ -5,9 +5,10 @@ prefix=${1-/Users/leonb/djvu/INST}
 	--with-extra-libraries=${prefix}/lib \
 	--disable-nsdejavu \
 	--enable-mac \
-	CFLAGS='-arch arm64 -arch x86_64' \
-	OBJCFLAGS='-arch arm64 -arch x86_64' \
-	CXXFLAGS='-arch arm64 -arch x86_64' \
-	QMAKE=${prefix}/bin/qmake \
 	PKG_CONFIG_PATH=${prefix}/lib/pkgconfig
+
+#	QMAKE=${prefix}/bin/qmake \
+#	CFLAGS='-arch arm64 -arch x86_64' \
+#	OBJCFLAGS='-arch arm64 -arch x86_64' \
+#	CXXFLAGS='-arch arm64 -arch x86_64' \
 
