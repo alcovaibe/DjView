@@ -1766,7 +1766,8 @@ QDjVuPrivate::findPosition(const QPoint &point, bool closestAnchor)
   Page *bestPage = 0;
   int bestDistance = 0;
   QPoint deskPoint = visibleRect.topLeft() + point;
-  findClosestPage(deskPoint, pageVisible, &bestPage, &bestDistance);
+  if (visibleRect.contains(point))
+    findClosestPage(deskPoint, pageVisible, &bestPage, &bestDistance);
   if (! bestPage)
     findClosestPage(deskPoint, pageLayout, &bestPage, &bestDistance);
   if (bestPage)
@@ -3198,7 +3199,7 @@ MapArea::parse(miniexp_t full, int pageno)
   expr = full;
   miniexp_t anno = miniexp_cdr(full);
   miniexp_t q = miniexp_car(anno);
-  int itmp;
+  int itmp = 0;
   // hyperlink
   if (miniexp_stringp(q)) {
     const char *s = miniexp_to_str(q);
@@ -5975,6 +5976,17 @@ QDjVuWidget::readNext(void)
   QPoint point = priv->currentPoint;
   Position pos = priv->currentPos;
   int bs = priv->borderSize;
+  if (priv->continuous && !priv->sideBySide)
+    {
+      // continuous not side-by-side simply scrolls one screenfull
+      point.ry() += qMax(2 * bs, priv->visibleRect.height() - 2 * bs);
+      pos = priv->findPosition(point);
+      pos.inPage = false;
+      pos.doPage = true;
+      setPosition(pos, priv->currentPoint);
+      return;
+    }
+  // try scrolling within the current page
   if (priv->pageMap.contains(pos.pageNo))
     {
       Page *p = priv->pageMap[pos.pageNo];
@@ -5982,7 +5994,6 @@ QDjVuWidget::readNext(void)
       QRect v = priv->visibleRect.intersected(p->rect);
       if (v.bottom() < p->rect.bottom())
         {
-          // scroll in page
           point.ry() = bs;
           nv.moveTop(v.bottom());
           nv.moveBottom(qMin(nv.bottom(), p->rect.bottom()));
@@ -6018,6 +6029,17 @@ QDjVuWidget::readPrev(void)
   QPoint point = priv->currentPoint;
   Position pos = priv->currentPos;
   int bs = priv->borderSize;
+  // continuous not side-by-side simply scrolls one screenfull
+  if (priv->continuous && !priv->sideBySide)
+    {
+      point.ry() -= qMax(2 * bs, priv->visibleRect.height() - 2 * bs);
+      pos = priv->findPosition(point);
+      pos.inPage = false;
+      pos.doPage = true;
+      setPosition(pos, priv->currentPoint);
+      return;
+    }
+  // try scrolling within the current page
   if (priv->pageMap.contains(pos.pageNo))
     {
       Page *p = priv->pageMap[pos.pageNo];
@@ -6025,7 +6047,6 @@ QDjVuWidget::readPrev(void)
       QRect v = priv->visibleRect.intersected(p->rect);
       if (v.top() > p->rect.top())
         {
-          // scroll in page
           point.ry() = bs;
           nv.moveBottom(v.top());
           nv.moveTop(qMax(nv.top(), p->rect.top()));
