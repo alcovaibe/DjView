@@ -53,6 +53,9 @@
 #include <QVector>
 #include <QWheelEvent>
 #include <QWidget>
+#if QT_VERSION >= 0x040600
+#include <QGesture>
+#endif
 #ifdef QT_OPENGL_LIB
 # include <QGLWidget>
 # include <QGLFormat>
@@ -2048,6 +2051,10 @@ QDjVuPrivate::initWidget(bool opengl)
   vp->setAttribute(Qt::WA_StaticContents);
   vp->setAttribute(Qt::WA_NativeWindow);
   vp->setMouseTracking(true);
+#if QT_VERSION >= 0x040600
+  // Handle pinch gesture to adjust zoom
+  vp->grabGesture(Qt::PinchGesture);
+#endif
 }
 
 /*! Construct a \a QDjVuWidget instance.
@@ -5159,6 +5166,31 @@ QDjVuWidget::keyPressEvent(QKeyEvent *event)
       event->accept();
     }
 }
+
+/*! Override \a QAbstractScrollArea virtual function. */
+bool QDjVuWidget::event(QEvent *event)
+{
+#if QT_VERSION >= 0x040600
+  if (event->type() == QEvent::Gesture)
+  {
+    QGestureEvent *gestureEvent = static_cast<QGestureEvent*>(event);
+    if (QGesture *pinch = gestureEvent->gesture(Qt::PinchGesture))
+    {
+      QPinchGesture *gesturePinch = static_cast<QPinchGesture*>(pinch);
+      if (gesturePinch->changeFlags() & QPinchGesture::ScaleFactorChanged)
+      {
+        // Adjust zoom level gradually
+        int z = static_cast<int>(zoomFactor() * gesturePinch->scaleFactor());
+        int newZoom = qBound((int)ZOOM_MIN, z, (int)ZOOM_MAX);
+        setZoom(newZoom);
+        return true;
+      }
+    }
+  }
+#endif
+  return QAbstractScrollArea::event(event);
+}
+
 
 /*! Override \a QAbstractScrollArea virtual function. */
 void 
