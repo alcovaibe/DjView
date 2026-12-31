@@ -281,6 +281,7 @@ protected:
   virtual void mouseDoubleClickEvent(QMouseEvent *event);
   virtual void mouseReleaseEvent(QMouseEvent *event);
   virtual void mouseMoveEvent(QMouseEvent *event);
+  virtual bool event(QEvent *event);
   virtual void contextMenuEvent (QContextMenuEvent *event);
   virtual void wheelEvent(QWheelEvent *e);
   virtual void gestureEvent(QEvent *e);
